@@ -2,27 +2,29 @@
 % Please edit documentation in R/util_fetch_embeddings.R
 \name{util_fetch_embeddings}
 \alias{util_fetch_embeddings}
-\title{Fetch embeddings (Hugging Face utility)}
+\title{Fetch embeddings from a Hugging Face inference endpoint}
 \usage{
 util_fetch_embeddings(
   corpus,
-  by,
+  by = NULL,
   api_token,
   api_url = "https://router.huggingface.co/hf-inference/models/BAAI/bge-small-en-v1.5"
 )
 }
 \arguments{
-\item{corpus}{A data frame or data.table with a \code{text} column.}
+\item{corpus}{A data frame with \code{text} and \code{by} columns, or a character vector of texts. If a named character vector, names become row names; if unnamed, the strings themselves are used as row names.}
 
-\item{by}{Character vector of column names that identify each text unit.}
+\item{by}{Character vector of identifier columns; required when \code{corpus} is a data frame (row names), ignored when \code{corpus} is a character vector.}
 
-\item{api_token}{Your Hugging Face API token.}
+\item{api_token}{Hugging Face API token.}
 
-\item{api_url}{The inference endpoint URL.}
+\item{api_url}{Inference endpoint URL (default BAAI/bge-small-en-v1.5).}
 }
 \value{
-A numeric matrix with row names derived from \code{by}.
+Numeric matrix with row names (unit ids).
 }
 \description{
-Fetch embeddings (Hugging Face utility)
+Builds a numeric matrix of embeddings for each text unit. Row names come from
+\code{by} (data frame) or from \code{names(corpus)} / \code{corpus} (character vector).
+Use the result with \code{\link{search_vector}} for semantic search.
 }
